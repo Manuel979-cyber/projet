@@ -1,0 +1,33 @@
+# tp4-agents.txt - Lot 2 : agents Zabbix deployes par Ansible (2026-12-18 03:05:45)
+
+$ zabbix_get -s 192.168.56.11 -k cluster.nodes.online
+2
+$ zabbix_get -s 192.168.56.11 -k cluster.vip.local
+1
+$ zabbix_get -s 192.168.56.12 -k cluster.nodes.online
+2
+$ zabbix_get -s 192.168.56.12 -k cluster.vip.local
+0
+
+# Controles complementaires
+$ zabbix_get -s 127.0.0.1 -k agent.version
+7.0.32
+$ zabbix_get -s 127.0.0.1 -k oreade.vip.http
+200
+$ zabbix_get -s 127.0.0.1 -k oreade.vip.version
+1.1
+
+$ ansible-playbook site.yml   (2e passage)
+adm                        : ok=6    changed=0    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+n1                         : ok=18   changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+n2                         : ok=18   changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+
+
+$ git log --oneline
+b7dca1c Role monitoring : --check propre (get_url seulement si le paquet manque)
+f4e82a8 Rendu projet J4-J5 : beka-kamewe-manuel
+89b92ce Sonde VIP : curl borne a 2 s, sous le Timeout de l agent (sinon item non supporte pendant la panne)
+bd9165d Role monitoring : agent Zabbix 2, cles cluster.nodes.online et cluster.vip.local, sondes VIP sur adm
+5bc5d77 Secret cluster chiffre
+27ce590 OreadeTrack 1.1 - rolling update
+f1c3ff1 Role web Oreade - etat de reference v1.0

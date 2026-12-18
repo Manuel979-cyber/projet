@@ -1,0 +1,6 @@
+[
+ {"nom":"01-hotes-zbx-vert","url":"zabbix.php?action=host.view&filter_groupids[]=22&filter_set=1","attente":3,"hauteur":330,"js":"document.querySelectorAll('.filter-space,.filter-container,.msg-bad,.msg-good').forEach(e=>e.remove())"},
+ {"nom":"02-latest-data","url":"zabbix.php?action=latest.view&filter_groupids[]=22&filter_tags[0][tag]=service&filter_tags[0][operator]=0&filter_tags[0][value]=oreadetrack&filter_set=1","attente":3,"hauteur":420,"js":"document.querySelectorAll('.filter-space,.filter-container,.msg-bad,.msg-good').forEach(e=>e.remove())"},
+ {"nom":"03-declencheurs","url":"zabbix.php?action=trigger.list&context=host&filter_groupids[]=22&filter_tags[0][tag]=service&filter_tags[0][operator]=0&filter_tags[0][value]=oreadetrack&filter_set=1","attente":3,"hauteur":560,"js":"document.querySelectorAll('.filter-space,.filter-container,.msg-bad,.msg-good').forEach(e=>e.remove())"},
+ {"nom":"04-tableau-de-bord-normal","url":"zabbix.php?action=dashboard.view&dashboardid=401&kiosk=1","attente":6,"hauteur":640}
+]

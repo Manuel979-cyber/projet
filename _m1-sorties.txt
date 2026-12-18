@@ -1,0 +1,30 @@
+== Depot Zabbix 7.0
+Sélection du paquet zabbix-release précédemment désélectionné.
+(Lecture de la base de données... 55330 fichiers et répertoires déjà installés.)
+Préparation du dépaquetage de zabbix-release_latest_7.0+debian12_all.deb ...
+Dépaquetage de zabbix-release (1:7.0-5+debian12) ...
+Paramétrage de zabbix-release (1:7.0-5+debian12) ...
+Atteint :1 http://deb.debian.org/debian bookworm InRelease
+Réception de :2 http://security.debian.org/debian-security bookworm-security InRelease [34,8 kB]
+Réception de :3 http://deb.debian.org/debian bookworm-updates InRelease [55,4 kB]
+Réception de :4 http://security.debian.org/debian-security bookworm-security/main amd64 Packages [395 kB]
+Réception de :5 https://repo.zabbix.com/zabbix-tools/debian-ubuntu bookworm InRelease [2 479 B]
+Réception de :6 https://repo.zabbix.com/zabbix/7.0/debian bookworm InRelease [3 954 B]
+Réception de :7 https://repo.zabbix.com/zabbix-tools/debian-ubuntu bookworm/main Sources [1 786 B]
+Réception de :8 https://repo.zabbix.com/zabbix-tools/debian-ubuntu bookworm/main all Packages [1 082 B]
+Réception de :9 https://repo.zabbix.com/zabbix/7.0/debian bookworm/main Sources [53,7 kB]
+Réception de :10 https://repo.zabbix.com/zabbix/7.0/debian bookworm/main all Packages [21,2 kB]
+Réception de :11 https://repo.zabbix.com/zabbix/7.0/debian bookworm/main amd64 Packages [114 kB]
+684 ko réceptionnés en 3s (247 ko/s)
+Lecture des listes de paquets…
+== Paquets
+Traitement des actions différées (« triggers ») pour php8.2-fpm (8.2.37-1~deb12u1) ...
+Traitement des actions différées (« triggers ») pour mariadb-server (1:10.11.19-0+deb12u1) ...
+== Base MariaDB
+== Configuration serveur et frontend
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+== Mot de passe Admin (API)
+{"jsonrpc":"2.0","result":{"userids":["1"]},"id":2}
+Ancien mot de passe Admin refuse : OK
+{"jsonrpc":"2.0","result":"7.0.32","id":4}

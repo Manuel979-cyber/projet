@@ -1,0 +1,25 @@
+2026-12-18 10:11:11  ORE-2041 INJECTION (par nous) : chmod 000 /var/www/oreade/index.html sur n1, noeud actif
+2026-12-18 10:12:28  ORE-2041 constat : ticket client le site est en panne, mais tout est vert
+2026-12-18 10:14:13  ORE-2041 fiche ecrite (etapes 1-6). Correction : ansible-playbook site.yml --limit n1
+2026-12-18 10:20:09  ORE-2041 correction bloquee : apt update sans fin sur n1, plus d Internet (NAT) depuis la veille du PC hote. Playbook interrompu.
+2026-12-18 10:20:42  ORE-2041 resolu : accueil 200, --check changed=0
+2026-12-18 10:21:49  Reseau NAT : DNS obsolete 192.168.199.29 (ancien reseau de l hote). dhclient renouvele sur adm/n1/n2 : DNS 172.23.247.170, Internet OK
+2026-12-18 10:21:50  ORE-2041 correction relancee : ansible-playbook site.yml --limit n1
+2026-12-18 10:23:01  ORE-2041 resolu : accueil 200, --check changed=0
+2026-12-18 10:23:53  ORE-2041 verification de la nouvelle sonde : re-injection chmod 000 index.html sur n1
+2026-12-18 10:25:28  ORE-2041 nouvelle sonde validee : PROBLEM puis RESOLVED dans alerts.log
+2026-12-18 10:26:14  ORE-2042 INJECTION (par nous) : sur n2, nftables bloque UDP 5405 (Corosync) depuis et vers n1 (192.168.56.11)
+2026-12-18 10:27:25  ORE-2042 constat : alerte split-brain / clients incoherents
+2026-12-18 10:28:43  ORE-2042 fiche ecrite (etapes 1-6). Preuves sauvegardees dans /root/incident-ORE-2042 sur n1 et n2
+2026-12-18 10:28:43  ORE-2042 etape 2 : pcs node standby n2 (lance sur n2, partition de n2)
+2026-12-18 10:29:01  ORE-2042 etape 3 : VIP seulement sur n1, une seule MAC repond
+2026-12-18 10:29:01  ORE-2042 etape 4 : suppression de la table nft panne_ore2042 sur n2
+2026-12-18 10:29:20  ORE-2042 etape 5 : cluster reforme (Total votes 2). pcs node unstandby n2
+2026-12-18 10:30:48  ORE-2042 resolu : VIP sur n1 seul, Online n1 n2, alertes RESOLVED, --check changed=0
+2026-12-18 10:31:54  ORE-2043 INJECTION (par nous) : commit defectueux dans le role web (pare-feu nftables) puis ansible-playbook site.yml
+2026-12-18 10:34:01  ORE-2043 constat : ticket ca marche un coup sur deux
+2026-12-18 10:35:37  ORE-2043 fiche ecrite (etapes 1-6). Correction dans le depot : retrait de la regle numgen du template nftables
+2026-12-18 10:37:45  ORE-2043 corrige par le code : 20/20 en 200, --check changed=0
+2026-12-18 10:38:00  ORE-2043 validation du nouveau declencheur : regle numgen remise a la main sur n1 pendant 60 s
+2026-12-18 10:40:03  ORE-2043 regle de test retiree par site.yml
+2026-12-18 10:43:42  ORE-2043 la regle manuelle restait active (site.yml ne compare que le fichier). Retiree par systemctl reload nftables sur n1 : 10/10 en 200

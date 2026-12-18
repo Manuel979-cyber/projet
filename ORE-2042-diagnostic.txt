@@ -1,0 +1,181 @@
+### Zabbix + alerts.log
+10:27:25
+  adm  oreade.vip.http        = 200   a 10:27:17 
+  n1   cluster.nodes.online   = 1     a 10:27:19 
+  n1   cluster.vip.local      = 1     a 10:27:20 
+  n2   cluster.nodes.online   = 1     a 10:27:22 
+  n2   cluster.vip.local      = 1     a 10:27:23 
+  adm  oreade.vip.page        = 200   a 10:27:22 
+  [3] 10:26:22 OreadeTrack : cluster degrade (moins de 2 noeuds en ligne)
+  [5] 10:26:23 OreadeTrack : split-brain suspecte
+2026-12-18 10:06:08 | astreinte-oreade | RESOLVED: OreadeTrack : cluster degrade (moins de 2 noeuds en ligne) | Resolu 2026.12.18 10:06:05 apres 6h 17m 32s - hote(s) n1 - evenement 83
+2026-12-18 10:26:22 | astreinte-oreade | PROBLEM: OreadeTrack : cluster degrade (moins de 2 noeuds en ligne) | Severite Average - hote(s) n1 - debut 2026.12.18 10:26:22 - valeur 2 - evenement 103
+2026-12-18 10:26:23 | astreinte-oreade | PROBLEM: OreadeTrack : split-brain suspecte | Severite Disaster - hote(s) n1 - debut 2026.12.18 10:26:23 - valeur 1 - evenement 104
+### Sonde client
+10:26:22 accueil=200 health=200 noeud=n2
+10:27:23 accueil=200 health=200 noeud=n2
+10:27:24 accueil=200 health=200 noeud=n2
+10:27:25 accueil=200 health=200 noeud=n2
+### 1. VIP sur chaque noeud
+n1: enp0s8           UP             192.168.56.11/24 192.168.56.100/24 
+n2: enp0s8           UP             192.168.56.12/24 192.168.56.100/24 
+### Vue client : arping depuis adm
+ARPING 192.168.56.100 from 192.168.56.10 enp0s8
+Unicast reply from 192.168.56.100 [08:00:27:87:19:3F]  0.929ms
+Unicast reply from 192.168.56.100 [08:00:27:27:AE:43]  1.102ms
+Unicast reply from 192.168.56.100 [08:00:27:27:AE:43]  0.905ms
+Unicast reply from 192.168.56.100 [08:00:27:27:AE:43]  0.884ms
+192.168.56.100 dev enp0s8 lladdr 08:00:27:27:ae:43 REACHABLE 
+### MAC des noeuds
+n1 08:00:27:27:ae:43
+n2 08:00:27:87:19:3f
+### 2. pcs status de chaque cote
+--- n1
+  * Current DC: n1 (version 2.1.5-a3f44794f94) - partition with quorum
+Node List:
+  * Online: [ n1 ]
+  * OFFLINE: [ n2 ]
+Full List of Resources:
+  * Resource Group: oreade_web:
+    * oreade_vip	(ocf:heartbeat:IPaddr2):	 Started n1
+    * oreade_nginx	(systemd:nginx):	 Started n1
+Daemon Status:
+Quorate:          Yes
+Expected votes:   2
+Total votes:      1
+Flags:            2Node Quorate WaitForAll 
+--- n2
+  * Current DC: n2 (version 2.1.5-a3f44794f94) - partition with quorum
+Node List:
+  * Online: [ n2 ]
+  * OFFLINE: [ n1 ]
+Full List of Resources:
+  * Resource Group: oreade_web:
+    * oreade_vip	(ocf:heartbeat:IPaddr2):	 Started n2
+    * oreade_nginx	(systemd:nginx):	 Started n2
+Daemon Status:
+Quorate:          Yes
+Expected votes:   2
+Total votes:      1
+Flags:            2Node Quorate WaitForAll 
+### 4. Lien entre noeuds
+2 packets transmitted, 2 received, 0% packet loss, time 1025ms
+rtt min/avg/max/mdev = 0.314/0.364/0.414/0.050 ms
+		nodeid:          2:	disconnected
+		nodeid:          1:	disconnected
+		nodeid:          2:	localhost
+table inet panne_ore2042 {
+	chain entree {
+		type filter hook input priority filter - 10; policy accept;
+		ip saddr 192.168.56.11 udp dport 5405 drop
+	}
+
+	chain sortie {
+		type filter hook output priority filter - 10; policy accept;
+		ip daddr 192.168.56.11 udp dport 5405 drop
+	}
+}
+### 5. Journal corosync
+déc. 18 10:26:17 n1 corosync[553]:   [TOTEM ] A processor failed, forming new configuration: token timed out (3000ms), waiting 3600ms for consensus.
+déc. 18 10:26:21 n1 corosync[553]:   [QUORUM] Sync members[1]: 1
+déc. 18 10:26:21 n1 corosync[553]:   [QUORUM] Sync left[1]: 2
+déc. 18 10:26:21 n1 corosync[553]:   [TOTEM ] A new membership (1.85) was formed. Members left: 2
+déc. 18 10:26:21 n1 corosync[553]:   [TOTEM ] Failed to receive the leave message. failed: 2
+déc. 18 10:26:21 n1 corosync[553]:   [QUORUM] Members[1]: 1
+déc. 18 10:26:17 n2 corosync[569]:   [TOTEM ] A processor failed, forming new configuration: token timed out (3000ms), waiting 3600ms for consensus.
+déc. 18 10:26:21 n2 corosync[569]:   [QUORUM] Sync members[1]: 2
+déc. 18 10:26:21 n2 corosync[569]:   [QUORUM] Sync left[1]: 1
+déc. 18 10:26:21 n2 corosync[569]:   [TOTEM ] A new membership (2.85) was formed. Members left: 1
+déc. 18 10:26:21 n2 corosync[569]:   [TOTEM ] Failed to receive the leave message. failed: 1
+déc. 18 10:26:21 n2 corosync[569]:   [QUORUM] Members[1]: 2
+déc. 18 10:26:21 n2 pacemaker-controld[600]:  notice: Result of start operation for oreade_vip on n2: ok
+déc. 18 10:26:21 n2 pacemaker-controld[600]:  notice: Initiating start operation oreade_nginx_start_0 locally on n2
+déc. 18 10:26:24 n2 pacemaker-controld[600]:  notice: Result of start operation for oreade_nginx on n2: ok
+### Sonde client : changements de noeud
+10:10:55 accueil=200 health=200 noeud=n1
+10:26:22 accueil=200 health=200 noeud=n2
+10:27:27 accueil=200 health=200 noeud=n1
+### Uploads
+n1: 0 fichier(s)
+n2: 0 fichier(s)
+2026-12-18 10:28:43  ORE-2042 etape 2 : pcs node standby n2 (lance sur n2, partition de n2)
+10:28:43
+Node List:
+  * Node n2: standby
+  * OFFLINE: [ n1 ]
+Full List of Resources:
+  * Resource Group: oreade_web:
+    * oreade_vip	(ocf:heartbeat:IPaddr2):	 Stopped
+    * oreade_nginx	(systemd:nginx):	 Stopped
+Daemon Status:
+### 3. VIP unique ?
+n1: enp0s8           UP             192.168.56.11/24 192.168.56.100/24 
+n2: enp0s8           UP             192.168.56.12/24 
+4
+[08:00:27:27:AE:43]
+2026-12-18 10:29:01  ORE-2042 etape 3 : VIP seulement sur n1, une seule MAC repond
+2026-12-18 10:29:01  ORE-2042 etape 4 : suppression de la table nft panne_ore2042 sur n2
+10:29:01
+0
+### 5. Reformation
+--- n1
+Quorate:          Yes
+Total votes:      2
+Flags:            2Node Quorate WaitForAll 
+ nodeid: 1: localhost
+ nodeid: 2: connected
+--- n2
+Quorate:          Yes
+Total votes:      2
+Flags:            2Node Quorate WaitForAll 
+ nodeid: 1: connected
+ nodeid: 2: localhost
+Node List:
+  * Node n2: standby
+  * Online: [ n1 ]
+Full List of Resources:
+  * Resource Group: oreade_web:
+    * oreade_vip	(ocf:heartbeat:IPaddr2):	 Started n1
+    * oreade_nginx	(systemd:nginx):	 Started n1
+Daemon Status:
+2026-12-18 10:29:20  ORE-2042 etape 5 : cluster reforme (Total votes 2). pcs node unstandby n2
+10:29:20
+Node List:
+  * Online: [ n1 n2 ]
+Full List of Resources:
+  * Resource Group: oreade_web:
+    * oreade_vip	(ocf:heartbeat:IPaddr2):	 Started n1
+    * oreade_nginx	(systemd:nginx):	 Started n1
+Daemon Status:
+### 7. Verification
+10:30:06
+2026-12-18 10:26:22 | astreinte-oreade | PROBLEM: OreadeTrack : cluster degrade (moins de 2 noeuds en ligne) | Severite Average - hote(s) n1 - debut 2026.12.18 10:26:22 - valeur 2 - evenement 103
+2026-12-18 10:26:23 | astreinte-oreade | PROBLEM: OreadeTrack : split-brain suspecte | Severite Disaster - hote(s) n1 - debut 2026.12.18 10:26:23 - valeur 1 - evenement 104
+2026-12-18 10:29:04 | astreinte-oreade | RESOLVED: OreadeTrack : split-brain suspecte | Resolu 2026.12.18 10:29:04 apres 2m 41s - hote(s) n1 - evenement 104
+2026-12-18 10:29:07 | astreinte-oreade | RESOLVED: OreadeTrack : cluster degrade (moins de 2 noeuds en ligne) | Resolu 2026.12.18 10:29:07 apres 2m 45s - hote(s) n1 - evenement 103
+  n1   cluster.nodes.online   = 2     a 10:30:04 
+  n1   cluster.vip.local      = 1     a 10:30:05 
+  n2   cluster.nodes.online   = 2     a 10:29:52 
+  n2   cluster.vip.local      = 0     a 10:29:53 
+reponses non-200 de la sonde entre 10:26 et 10:30 : 0
+10:10:55 accueil=200 health=200 noeud=n1
+10:26:22 accueil=200 health=200 noeud=n2
+10:27:27 accueil=200 health=200 noeud=n1
+[08:00:27:27:AE:43]
+adm                        : ok=6    changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+n1                         : ok=17   changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+n2                         : ok=17   changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+
+--- n1
+  * Online: [ n1 n2 ]
+    * oreade_vip	(ocf:heartbeat:IPaddr2):	 Started n1
+    * oreade_nginx	(systemd:nginx):	 Started n1
+enp0s8           UP             192.168.56.11/24 192.168.56.100/24 
+0
+--- n2
+  * Online: [ n1 n2 ]
+    * oreade_vip	(ocf:heartbeat:IPaddr2):	 Started n1
+    * oreade_nginx	(systemd:nginx):	 Started n1
+enp0s8           UP             192.168.56.12/24 
+0
+No failcounts

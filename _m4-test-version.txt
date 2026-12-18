@@ -1,0 +1,19 @@
+== 2026-12-18 03:19:13 provocation : deploiement non conforme de la 1.2 sur n1 (porteur de la VIP)
+PLAY RECAP *********************************************************************
+n1                         : ok=19   changed=3    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+
+X-App-Version: 1.2
+== 2026-12-18 03:21:37
+  adm  oreade.vip.version     = 1.2   a 03:21:18 
+  [3] 03:20:48 OreadeTrack : version servie differente de 1.1
+2026-12-18 03:17:57 | astreinte-oreade | RESOLVED: OreadeTrack : VIP indisponible | Resolu 2026.12.18 03:17:57 apres 1m 9s - hote(s) adm - evenement 45
+2026-12-18 03:20:48 | astreinte-oreade | PROBLEM: OreadeTrack : version servie differente de 1.1 | Severite Average - hote(s) adm - debut 2026.12.18 03:20:48 - valeur 1.2 - evenement 48
+== 2026-12-18 03:21:51 retablissement par le code (site.yml)
+PLAY RECAP *********************************************************************
+n1                         : ok=19   changed=3    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+
+X-App-Version: 1.1
+== 2026-12-18 03:23:00
+  adm  oreade.vip.version     = 1.1   a 03:22:48 
+2026-12-18 03:20:48 | astreinte-oreade | PROBLEM: OreadeTrack : version servie differente de 1.1 | Severite Average - hote(s) adm - debut 2026.12.18 03:20:48 - valeur 1.2 - evenement 48
+2026-12-18 03:22:18 | astreinte-oreade | RESOLVED: OreadeTrack : version servie differente de 1.1 | Resolu 2026.12.18 03:22:18 apres 1m 30s - hote(s) adm - evenement 48

@@ -1,0 +1,11 @@
+# tp4-alerts.log - extrait de adm:/var/log/zabbix/alerts.log (type de media 'Oreade - fichier', script notify-file.sh)
+# Test de bout en bout TP4 s3.4 : 03:16:32 pcs resource disable oreade_web / 03:17:53 pcs resource enable oreade_web
+# Test cluster degrade : 03:23:22 pcs cluster stop n2 / 03:24:18 pcs cluster start n2
+# Test du controle du lot 4 : 03:19:13 version 1.2 deployee sur n1 / 03:21:51 retour a 1.1 par site.yml
+# Format : horodatage | destinataire | sujet | message
+2026-12-18 03:16:48 | astreinte-oreade | PROBLEM: OreadeTrack : VIP indisponible | Severite High - hote(s) adm - debut 2026.12.18 03:16:48 - valeur 0 - evenement 45
+2026-12-18 03:17:57 | astreinte-oreade | RESOLVED: OreadeTrack : VIP indisponible | Resolu 2026.12.18 03:17:57 apres 1m 9s - hote(s) adm - evenement 45
+2026-12-18 03:20:48 | astreinte-oreade | PROBLEM: OreadeTrack : version servie differente de 1.1 | Severite Average - hote(s) adm - debut 2026.12.18 03:20:48 - valeur 1.2 - evenement 48
+2026-12-18 03:22:18 | astreinte-oreade | RESOLVED: OreadeTrack : version servie differente de 1.1 | Resolu 2026.12.18 03:22:18 apres 1m 30s - hote(s) adm - evenement 48
+2026-12-18 03:23:34 | astreinte-oreade | PROBLEM: OreadeTrack : cluster degrade (moins de 2 noeuds en ligne) | Severite Average - hote(s) n1 - debut 2026.12.18 03:23:34 - valeur 1 - evenement 50
+2026-12-18 03:24:37 | astreinte-oreade | RESOLVED: OreadeTrack : cluster degrade (moins de 2 noeuds en ligne) | Resolu 2026.12.18 03:24:37 apres 1m 3s - hote(s) n1 - evenement 50

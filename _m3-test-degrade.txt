@@ -1,0 +1,18 @@
+== 2026-12-18 03:23:22 pcs cluster stop n2
+n2: Stopping Cluster (pacemaker)...
+n2: Stopping Cluster (corosync)...
+== 2026-12-18 03:24:17
+  adm  oreade.vip.http        = 200   a 03:24:17 
+  n1   cluster.nodes.online   = 1     a 03:24:04 
+  n2   cluster.nodes.online   = 0     a 03:24:07 
+  [3] 03:23:34 OreadeTrack : cluster degrade (moins de 2 noeuds en ligne)
+2026-12-18 03:23:34 | astreinte-oreade | PROBLEM: OreadeTrack : cluster degrade (moins de 2 noeuds en ligne) | Severite Average - hote(s) n1 - debut 2026.12.18 03:23:34 - valeur 1 - evenement 50
+== 2026-12-18 03:24:18 pcs cluster start n2
+n2: Starting Cluster...
+Pacemaker Nodes:
+ Online: n1 n2
+ Standby:
+== 2026-12-18 03:25:07
+  n1   cluster.nodes.online   = 2     a 03:25:04 
+  n2   cluster.nodes.online   = 2     a 03:24:52 
+2026-12-18 03:24:37 | astreinte-oreade | RESOLVED: OreadeTrack : cluster degrade (moins de 2 noeuds en ligne) | Resolu 2026.12.18 03:24:37 apres 1m 3s - hote(s) n1 - evenement 50

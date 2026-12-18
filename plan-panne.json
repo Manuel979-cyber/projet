@@ -1,0 +1,4 @@
+[
+ {"nom":"05-tableau-de-bord-panne","url":"zabbix.php?action=dashboard.view&dashboardid=401&kiosk=1","attente":6,"hauteur":640},
+ {"nom":"06-problemes-pendant-panne","url":"zabbix.php?action=problem.view&groupids[]=22&filter_set=1","attente":4,"hauteur":380,"js":"document.querySelectorAll('.filter-space,.filter-container,.msg-bad,.msg-good').forEach(e=>e.remove())"}
+]

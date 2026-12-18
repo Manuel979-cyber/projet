@@ -1,0 +1,3 @@
+[
+ {"nom":"08-controle-version-probleme","url":"zabbix.php?action=problem.view&groupids[]=22&filter_set=1","attente":4,"hauteur":300,"js":"document.querySelectorAll('.filter-space,.filter-container,.msg-bad,.msg-good').forEach(e=>e.remove())"}
+]

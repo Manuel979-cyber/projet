@@ -1,0 +1,189 @@
+### 1. Constat (10 requetes de suite depuis adm)
+10:34:01
+000 200 000 200 000 200 000 200 000 200 
+### Sonde client
+10:31:50 accueil=200 health=200 noeud=n1
+10:31:51 accueil=200 health=200 noeud=n1
+10:31:52 accueil=200 health=200 noeud=n1
+10:31:53 accueil=200 health=200 noeud=n1
+10:31:54 accueil=200 health=200 noeud=n1
+10:31:55 accueil=200 health=200 noeud=n1
+10:31:56 accueil=200 health=200 noeud=n1
+10:31:57 accueil=200 health=200 noeud=n1
+10:31:58 accueil=200 health=200 noeud=n1
+10:31:59 accueil=200 health=200 noeud=n1
+10:32:00 accueil=200 health=200 noeud=n1
+10:32:01 accueil=200 health=200 noeud=n1
+sur la derniere minute, lignes avec un 000 : 60
+### Zabbix
+  adm  oreade.vip.http        = 200   a 10:33:57 
+  adm  oreade.vip.page        = 0     a 10:33:52 
+2026-12-18 10:32:47 | astreinte-oreade | PROBLEM: OreadeTrack : VIP indisponible | Severite High - hote(s) adm - debut 2026.12.18 10:32:47 - valeur 0 - evenement 107
+2026-12-18 10:32:57 | astreinte-oreade | RESOLVED: OreadeTrack : VIP indisponible | Resolu 2026.12.18 10:32:57 apres 10s - hote(s) adm - evenement 107
+2026-12-18 10:33:02 | astreinte-oreade | PROBLEM: OreadeTrack : page d'accueil en erreur | Severite High - hote(s) adm - debut 2026.12.18 10:33:02 - valeur 0 - evenement 109
+2026-12-18 10:33:23 | astreinte-oreade | RESOLVED: OreadeTrack : page d'accueil en erreur | Resolu 2026.12.18 10:33:22 apres 20s - hote(s) adm - evenement 109
+2026-12-18 10:33:38 | astreinte-oreade | PROBLEM: OreadeTrack : VIP indisponible | Severite High - hote(s) adm - debut 2026.12.18 10:33:37 - valeur 0 - evenement 111
+2026-12-18 10:33:57 | astreinte-oreade | RESOLVED: OreadeTrack : VIP indisponible | Resolu 2026.12.18 10:33:57 apres 20s - hote(s) adm - evenement 111
+### 2. Perimetre : n1 direct, health
+http://192.168.56.11/ : 000 200 000 200 000 200 000 200 
+http://192.168.56.100/health : 000 200 000 200 000 200 000 200 
+### 3. Bissection n1
+  * Online: [ n1 n2 ]
+    * oreade_vip	(ocf:heartbeat:IPaddr2):	 Started n1
+    * oreade_nginx	(systemd:nginx):	 Started n1
+enp0s8           UP             192.168.56.11/24 192.168.56.100/24 
+active
+local 127.0.0.1 x8 : 200 200 200 200 200 200 200 200 
+2026/12/18 10:24:49 [error] 858#858: *1901 open() "/var/www/oreade/index.html" failed (13: Permission denied), client: 192.168.56.10, server: _, request: "GET / HTTP/1.1", host: "192.168.56.100"
+2026/12/18 10:24:50 [error] 858#858: *1903 open() "/var/www/oreade/index.html" failed (13: Permission denied), client: 192.168.56.10, server: _, request: "GET / HTTP/1.1", host: "192.168.56.100"
+-- access.log (derniers codes)
+    200 200
+### Paquets : tcpdump sur n1 port 80 (5 requetes depuis adm)
+10:34:05.850530 IP 192.168.56.10.40088 > 192.168.56.100.80: Flags [S], seq 1199356907, win 64240, options [mss 1460,sackOK,TS val 840288623 ecr 0,nop,wscale 7], length 0
+10:34:05.850591 IP 192.168.56.100.80 > 192.168.56.10.40088: Flags [R.], seq 0, ack 1199356908, win 0, length 0
+10:34:05.872676 IP 192.168.56.10.40096 > 192.168.56.100.80: Flags [S], seq 120955873, win 64240, options [mss 1460,sackOK,TS val 840288645 ecr 0,nop,wscale 7], length 0
+10:34:05.872723 IP 192.168.56.100.80 > 192.168.56.10.40096: Flags [S.], seq 231221350, ack 120955874, win 65160, options [mss 1460,sackOK,TS val 3114813028 ecr 840288645,nop,wscale 7], length 0
+10:34:06.842544 IP 192.168.56.10.52404 > 192.168.56.11.80: Flags [S], seq 3795833490, win 64240, options [mss 1460,sackOK,TS val 1151765993 ecr 0,nop,wscale 7], length 0
+10:34:06.842571 IP 192.168.56.11.80 > 192.168.56.10.52404: Flags [R.], seq 0, ack 3795833491, win 0, length 0
+10:34:06.855681 IP 192.168.56.10.52406 > 192.168.56.11.80: Flags [S], seq 662496317, win 64240, options [mss 1460,sackOK,TS val 1151766006 ecr 0,nop,wscale 7], length 0
+10:34:06.855749 IP 192.168.56.11.80 > 192.168.56.10.52406: Flags [S.], seq 2784174471, ack 662496318, win 65160, options [mss 1460,sackOK,TS val 4239781392 ecr 1151766006,nop,wscale 7], length 0
+10:34:06.872791 IP 192.168.56.10.52414 > 192.168.56.11.80: Flags [S], seq 3384533864, win 64240, options [mss 1460,sackOK,TS val 1151766023 ecr 0,nop,wscale 7], length 0
+10:34:06.872817 IP 192.168.56.11.80 > 192.168.56.10.52414: Flags [R.], seq 0, ack 3384533865, win 0, length 0
+10:34:06.891116 IP 192.168.56.10.52420 > 192.168.56.11.80: Flags [S], seq 1291145011, win 64240, options [mss 1460,sackOK,TS val 1151766042 ecr 0,nop,wscale 7], length 0
+10:34:06.891151 IP 192.168.56.11.80 > 192.168.56.10.52420: Flags [S.], seq 191330202, ack 1291145012, win 65160, options [mss 1460,sackOK,TS val 4239781427 ecr 1151766042,nop,wscale 7], length 0
+10:34:06.909589 IP 192.168.56.10.40108 > 192.168.56.100.80: Flags [S], seq 265218557, win 64240, options [mss 1460,sackOK,TS val 840289682 ecr 0,nop,wscale 7], length 0
+10:34:06.909632 IP 192.168.56.100.80 > 192.168.56.10.40108: Flags [R.], seq 0, ack 265218558, win 0, length 0
+10:34:06.921704 IP 192.168.56.10.52424 > 192.168.56.11.80: Flags [S], seq 4284258703, win 64240, options [mss 1460,sackOK,TS val 1151766072 ecr 0,nop,wscale 7], length 0
+10:34:06.921739 IP 192.168.56.11.80 > 192.168.56.10.52424: Flags [S.], seq 1693782139, ack 4284258704, win 65160, options [mss 1460,sackOK,TS val 4239781458 ecr 1151766072,nop,wscale 7], length 0
+10:34:06.936232 IP 192.168.56.10.40124 > 192.168.56.100.80: Flags [S], seq 1338736585, win 64240, options [mss 1460,sackOK,TS val 840289709 ecr 0,nop,wscale 7], length 0
+10:34:06.936260 IP 192.168.56.100.80 > 192.168.56.10.40124: Flags [R.], seq 0, ack 1338736586, win 0, length 0
+10:34:07.411101 IP 192.168.56.10.40128 > 192.168.56.100.80: Flags [S], seq 3479657389, win 64240, options [mss 1460,sackOK,TS val 840290184 ecr 0,nop,wscale 7], length 0
+10:34:07.411151 IP 192.168.56.100.80 > 192.168.56.10.40128: Flags [S.], seq 3197356842, ack 3479657390, win 65160, options [mss 1460,sackOK,TS val 3114814566 ecr 840290184,nop,wscale 7], length 0
+### Pare-feu
+active
+table inet oreade {
+	chain input {
+		type filter hook input priority filter; policy accept;
+		ct state established,related accept
+		iif "lo" accept
+		tcp dport 80 ct state new numgen inc mod 2 0 reject with tcp reset
+	}
+}
+### Conformite + historique
+adm                        : ok=6    changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+n1                         : ok=19   changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+n2                         : ok=19   changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+
+de14cb0 Durcissement : pare-feu nftables sur les noeuds web
+bff968a Supervision : code HTTP de la page d accueil (lecon ORE-2041, /health ne suffit pas)
+085aa0f Rendu projet J4-J5 : beka-kamewe-manuel
+9c25785 Rendu projet J4-J5 : beka-kamewe-manuel
+commit de14cb0f6dac51077ab8e2d907b1a51e5be5dc3a
+Author: Oreade Ops <ops@oreade.lab>
+Date:   Fri Dec 18 10:31:55 2026 +0100
+
+    Durcissement : pare-feu nftables sur les noeuds web
+
+ roles/web/handlers/main.yml          |  5 +++++
+ roles/web/tasks/main.yml             | 15 +++++++++++++++
+ roles/web/templates/nftables.conf.j2 | 13 +++++++++++++
+ 3 files changed, 33 insertions(+)
+### 6. Correction
+--- template corrige
+#!/usr/sbin/nft -f
+# {{ ansible_managed }}
+flush ruleset
+
+table inet oreade {
+    chain input {
+        type filter hook input priority 0; policy accept;
+        ct state established,related accept
+        iif "lo" accept
+    }
+}
+c0e7bc1 Correctif ORE-2043 : retrait de la regle nftables qui rejetait une connexion HTTP sur deux
+--- check --diff
+10:35:37
+-        # Limitation des nouvelles connexions HTTP
+-        tcp dport 80 ct state new numgen inc mod 2 == 0 reject with tcp reset
+changed: [n1]
+-        # Limitation des nouvelles connexions HTTP
+-        tcp dport 80 ct state new numgen inc mod 2 == 0 reject with tcp reset
+changed: [n2]
+changed: [n1]
+changed: [n2]
+adm                        : ok=6    changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+n1                         : ok=20   changed=2    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+n2                         : ok=20   changed=2    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+--- application
+10:36:19
+changed: [n1]
+changed: [n2]
+RUNNING HANDLER [web : Recharger nftables] *************************************
+changed: [n2]
+changed: [n1]
+adm                        : ok=6    changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+n1                         : ok=21   changed=2    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+n2                         : ok=21   changed=2    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+### 7. Verification
+10:37:05
+200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 
+adm                        : ok=6    changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+n1                         : ok=19   changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+n2                         : ok=19   changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+
+table inet oreade {
+	chain input {
+		type filter hook input priority filter; policy accept;
+		ct state established,related accept
+		iif "lo" accept
+	}
+}
+  * Online: [ n1 n2 ]
+    * oreade_vip	(ocf:heartbeat:IPaddr2):	 Started n1
+    * oreade_nginx	(systemd:nginx):	 Started n1
+== etat sain : check
+adm                        : ok=6    changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+n1                         : ok=20   changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+n2                         : ok=20   changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+
+== regle manuelle inoffensive sur n1 (port 8081)
+Host key verification failed.
+== check doit voir l ecart
+n1                         : ok=20   changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+== application
+n1                         : ok=21   changed=0    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+Host key verification failed.
+== idempotence
+adm                        : ok=6    changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+n1                         : ok=21   changed=0    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+n2                         : ok=21   changed=0    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+
+adm                        : ok=6    changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+n1                         : ok=20   changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+n2                         : ok=20   changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+
+46e7e4b Role web : detecter les regles nftables ajoutees a la main (lecon ORE-2043)
+== regle manuelle inoffensive sur n1 (port 8081)
+		tcp dport 8081 counter packets 0 bytes 0 drop
+== --check doit voir l ecart
+TASK [web : Comparer le pare-feu actif au fichier (regles ajoutees a la main)] ***
+changed: [n1]
+changed: [n1]
+n1                         : ok=21   changed=2    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+== application
+TASK [web : Comparer le pare-feu actif au fichier (regles ajoutees a la main)] ***
+changed: [n1]
+RUNNING HANDLER [web : Recharger nftables] *************************************
+changed: [n1]
+n1                         : ok=22   changed=2    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+regle 8081 encore presente : 0
+== idempotence
+adm                        : ok=6    changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+n1                         : ok=21   changed=0    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+n2                         : ok=21   changed=0    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+
+adm                        : ok=6    changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+n1                         : ok=20   changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+n2                         : ok=20   changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+

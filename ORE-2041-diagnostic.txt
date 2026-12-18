@@ -1,0 +1,102 @@
+### 1. Constat (adm)
+10:12:28
+accueil http=403
+<html>
+<head><title>403 Forbidden</title></head>
+<body>
+ok
+ (health http=200)
+### Zabbix
+== Dernieres valeurs (10:12:28)
+  adm  oreade.vip.http        = 200   a 10:12:27 
+  adm  oreade.vip.version     = 1.1   a 10:12:18 
+  n1   cluster.nodes.online   = 2     a 10:12:19 
+  n1   cluster.vip.local      = 1     a 10:12:20 
+  n1   agent.ping             = 1     a 10:12:21 
+  n2   cluster.nodes.online   = 2     a 10:12:22 
+  n2   cluster.vip.local      = 0     a 10:12:23 
+  n2   agent.ping             = 1     a 10:12:24 
+== Disponibilite agents
+  adm  available=1 
+  n1   available=1 
+  n2   available=1 
+== Problemes actifs
+2026-12-18 10:06:05 | astreinte-oreade | PROBLEM: OreadeTrack : cluster degrade (moins de 2 noeuds en ligne) | Severite Average - hote(s) n1 - debut 2026.12.18 03:48:33 - valeur 2 - evenement 83
+2026-12-18 10:06:08 | astreinte-oreade | RESOLVED: OreadeTrack : cluster degrade (moins de 2 noeuds en ligne) | Resolu 2026.12.18 10:06:05 apres 6h 17m 32s - hote(s) n1 - evenement 83
+### Sonde client (extrait)
+10:11:11 accueil=200 health=200 noeud=n1
+10:11:12 accueil=403 health=200 noeud=n1
+10:12:28 accueil=403 health=200 noeud=n1
+### 2. Perimetre
+192.168.56.11 / -> 403
+192.168.56.12 / -> 000
+### 3. Bissection
+-- pcs status
+Node List:
+  * Online: [ n1 n2 ]
+
+Full List of Resources:
+  * Resource Group: oreade_web:
+    * oreade_vip	(ocf:heartbeat:IPaddr2):	 Started n1
+    * oreade_nginx	(systemd:nginx):	 Started n1
+
+Daemon Status:
+-- ip
+enp0s8           UP             192.168.56.11/24 192.168.56.100/24 
+-- nginx
+active
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+local / -> 403
+-- error.log
+2026/12/18 10:12:30 [error] 858#858: *375 open() "/var/www/oreade/index.html" failed (13: Permission denied), client: 192.168.56.10, server: _, request: "GET / HTTP/1.1", host: "192.168.56.100"
+2026/12/18 10:12:31 [error] 858#858: *377 open() "/var/www/oreade/index.html" failed (13: Permission denied), client: 192.168.56.10, server: _, request: "GET / HTTP/1.1", host: "192.168.56.100"
+2026/12/18 10:12:31 [error] 858#858: *379 open() "/var/www/oreade/index.html" failed (13: Permission denied), client: 127.0.0.1, server: _, request: "GET / HTTP/1.1", host: "127.0.0.1"
+-- systeme
+/dev/sda1          8,9G    1,7G  6,8G  20% /
+### Conformite
+-    "mode": "0000",
++    "mode": "0644",
+changed: [n1]
+TASK [web : Regler le nombre de connexions par worker nginx] *******************
+TASK [web : Deposer la configuration du site] **********************************
+TASK [web : Activer le site Oreade] ********************************************
+n1                         : ok=17   changed=1    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+
+### 5. Test hypothese
+---------- 1 root root 184 18 déc.  03:22 /var/www/oreade/index.html
+0 root
+      1 root
+      1 www-data
+### 6. Correction
+10:14:13
+Complété
+### 7. Verification
+10:20:10
+accueil http=403
+adm                        : ok=6    changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+n1                         : ok=17   changed=1    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+n2                         : ok=17   changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+
+---------- 1 root root 184 18 déc.  03:22 /var/www/oreade/index.html
+  * Resource Group: oreade_web:
+    * oreade_vip	(ocf:heartbeat:IPaddr2):	 Started n1
+    * oreade_nginx	(systemd:nginx):	 Started n1
+### 6. Correction (relancee apres retour d Internet)
+10:21:50
+changed: [n1]
+n1                         : ok=18   changed=1    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+### 7. Verification
+10:22:28
+accueil http=200
+version 1.1
+dernier 403 : 10:22:13 accueil=403 health=200 noeud=n1
+premier 200 : 10:22:14 accueil=200 health=200 noeud=n1
+secondes en 403 : 634
+adm                        : ok=6    changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+n1                         : ok=17   changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+n2                         : ok=17   changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+
+-rw-r--r-- 1 root root 184 18 déc.  03:22 /var/www/oreade/index.html
+  * Resource Group: oreade_web:
+    * oreade_vip	(ocf:heartbeat:IPaddr2):	 Started n1
+    * oreade_nginx	(systemd:nginx):	 Started n1

@@ -1,0 +1,44 @@
+== 03:16:32 disable
+2026-12-18 03:16:32
+  * Resource Group: oreade_web (disabled):
+    * oreade_vip	(ocf:heartbeat:IPaddr2):	 Stopped (disabled)
+    * oreade_nginx	(systemd:nginx):	 Stopped (disabled)
+
+== Dernieres valeurs (03:17:33)
+  adm  oreade.vip.http        = 0     a 03:17:28 
+  adm  oreade.vip.version     =       a 03:17:19 
+  n1   cluster.nodes.online   = 2     a 03:17:19 
+  n1   cluster.vip.local      = 0     a 03:17:20 
+  n1   agent.ping             = 1     a 03:17:21 
+  n2   cluster.nodes.online   = 2     a 03:17:22 
+  n2   cluster.vip.local      = 0     a 03:17:23 
+  n2   agent.ping             = 1     a 03:17:24 
+== Disponibilite agents
+  adm  available=1 
+  n1   available=1 
+  n2   available=1 
+== Problemes actifs
+  [4] 03:16:48 OreadeTrack : VIP indisponible
+2026-12-18 03:16:48 | astreinte-oreade | PROBLEM: OreadeTrack : VIP indisponible | Severite High - hote(s) adm - debut 2026.12.18 03:16:48 - valeur 0 - evenement 45
+== 03:17:53 enable
+2026-12-18 03:17:53
+  * Resource Group: oreade_web:
+    * oreade_vip	(ocf:heartbeat:IPaddr2):	 Started n1
+    * oreade_nginx	(systemd:nginx):	 Started n1
+
+== Dernieres valeurs (03:18:46)
+  adm  oreade.vip.http        = 200   a 03:18:37 
+  adm  oreade.vip.version     = 1.1   a 03:18:18 
+  n1   cluster.nodes.online   = 2     a 03:18:34 
+  n1   cluster.vip.local      = 1     a 03:18:35 
+  n1   agent.ping             = 1     a 03:18:21 
+  n2   cluster.nodes.online   = 2     a 03:18:37 
+  n2   cluster.vip.local      = 0     a 03:18:38 
+  n2   agent.ping             = 1     a 03:18:24 
+== Disponibilite agents
+  adm  available=1 
+  n1   available=1 
+  n2   available=1 
+== Problemes actifs
+2026-12-18 03:16:48 | astreinte-oreade | PROBLEM: OreadeTrack : VIP indisponible | Severite High - hote(s) adm - debut 2026.12.18 03:16:48 - valeur 0 - evenement 45
+2026-12-18 03:17:57 | astreinte-oreade | RESOLVED: OreadeTrack : VIP indisponible | Resolu 2026.12.18 03:17:57 apres 1m 9s - hote(s) adm - evenement 45

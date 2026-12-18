@@ -1,0 +1,48 @@
+# tp4-install.txt - Lot 1 : serveur Zabbix 7.0 sur adm (adm, 2026-12-18 03:02:38)
+
+$ dpkg -l | grep zabbix
+mariadb-server 1:10.11.19-0+deb12u1
+zabbix-agent2 1:7.0.32-2+debian12
+zabbix-frontend-php 1:7.0.32-2+debian12
+zabbix-get 1:7.0.32-2+debian12
+zabbix-nginx-conf 1:7.0.32-2+debian12
+zabbix-release 1:7.0-5+debian12
+zabbix-server-mysql 1:7.0.32-2+debian12
+zabbix-sql-scripts 1:7.0.32-2+debian12
+
+$ ss -lntp | grep -E "zabbix|nginx|mariadb"
+LISTEN 0.0.0.0:80 nginx (pid 13086, ...)
+LISTEN 0.0.0.0:8080 nginx (pid 13086, ...)
+LISTEN 0.0.0.0:10051 zabbix_server (pid 13235, ...)
+LISTEN 127.0.0.1:3306 mariadbd (pid 11442, ...)
+LISTEN [::]:80 nginx (pid 13086, ...)
+LISTEN *:10050 zabbix_agent2 (pid 13104, ...)
+LISTEN [::]:10051 zabbix_server (pid 13235, ...)
+
+$ systemctl is-active zabbix-server zabbix-agent2 mariadb nginx php8.2-fpm
+active active active active active
+
+$ tail -n 15 /var/log/zabbix/zabbix_server.log
+ 13233:20261218:030216.125 server #48 started [configuration syncer worker #1]
+ 13234:20261218:030216.126 server #49 started [internal poller #1]
+ 13235:20261218:030216.131 server #50 started [proxy group manager #1]
+ 13231:20261218:030216.286 server #46 started [agent poller #1]
+ 13232:20261218:030216.287 server #47 started [snmp poller #1]
+ 13225:20261218:030216.288 server #45 started [http agent poller #1]
+ 13232:20261218:030216.298 thread started
+ 13225:20261218:030216.310 thread started
+ 13231:20261218:030216.310 thread started
+ 13231:20261218:030217.306 enabling Zabbix agent checks on host "Zabbix server": interface became available
+ 13231:20261218:030218.296 Zabbix agent item "system.cpu.util[,iowait]" on host "Zabbix server" failed: first network error, wait for 15 seconds
+ 13142:20261218:030228.410 item "Zabbix server:zabbix[connector_queue]" became not supported: connector is not initialized: please check "StartConnectors" configuration parameter
+ 13142:20261218:030229.426 item "Zabbix server:zabbix[process,connector manager,avg,busy]" became not supported: No "connector manager" processes started.
+ 13142:20261218:030230.442 item "Zabbix server:zabbix[process,connector worker,avg,busy]" became not supported: No "connector worker" processes started.
+ 13231:20261218:030233.291 resuming Zabbix agent checks on host "Zabbix server": connection restored
+
+$ mysql -N -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema="zabbix""
+203
+
+$ curl -s -o /dev/null -w "%{http_code}\n" http://192.168.56.10:8080/
+200
+
+# Mot de passe Admin change par l API (user.update) : Admin/zabbix est refuse.

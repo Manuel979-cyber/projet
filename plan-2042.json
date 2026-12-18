@@ -1,0 +1,4 @@
+[
+ {"nom":"11-ORE-2042-tableau-de-bord-split-brain","url":"zabbix.php?action=dashboard.view&dashboardid=401&kiosk=1","attente":6,"hauteur":640},
+ {"nom":"12-ORE-2042-problemes","url":"zabbix.php?action=problem.view&groupids[]=22&filter_set=1","attente":4,"hauteur":300,"js":"document.querySelectorAll('.filter-space,.filter-container,.msg-bad,.msg-good').forEach(e=>e.remove())"}
+]

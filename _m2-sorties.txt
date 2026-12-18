@@ -1,0 +1,15 @@
+/etc/sudoers.d/oreade : analyse réussie
+===== PASSAGE 1
+
+PLAY RECAP *********************************************************************
+adm                        : ok=7    changed=4    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+n1                         : ok=19   changed=7    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+n2                         : ok=19   changed=7    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+
+===== PASSAGE 2
+
+PLAY RECAP *********************************************************************
+adm                        : ok=6    changed=0    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+n1                         : ok=18   changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+n2                         : ok=18   changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+

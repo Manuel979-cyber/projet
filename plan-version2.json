@@ -1,0 +1,3 @@
+[
+ {"nom":"09-controle-version-resolu","url":"zabbix.php?action=problem.view&show=2&groupids[]=22&tags[0][tag]=service&tags[0][operator]=0&tags[0][value]=oreadetrack&filter_set=1&from=now-15m&to=now","attente":4,"hauteur":330,"js":"document.querySelectorAll('.filter-space,.filter-container,.msg-bad,.msg-good').forEach(e=>e.remove())"}
+]
